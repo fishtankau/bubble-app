@@ -16,8 +16,10 @@ const defaultBrand = {
   description: '',
   keyMessages: ['SEATAC'],
   products: [],
-  omniApiKey: 'REDACTED',
-  embedSecret: 'REDACTED',
+  // Credentials come from environment variables (.env locally, GitHub
+  // Actions secrets in CI) so they are never committed. See .env.example.
+  omniApiKey: import.meta.env.VITE_OMNI_API_KEY || '',
+  embedSecret: import.meta.env.VITE_OMNI_EMBED_SECRET || '',
   embedVanityDomain: 'trial.omniapp.co',
   embedDashboardPath: '/dashboards/a73297b4',
   embedThemeId: '096bbffc-fa73-48c3-b7b8-5fbe9366fd96',

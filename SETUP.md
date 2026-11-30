@@ -78,14 +78,17 @@ bubble-app/
 
 ## 4. Configuration — point it at YOUR Omni
 
-Everything brand/Omni-specific is the `defaultBrand` object in
+**Credentials:** copy `.env.example` to `.env` (git-ignored) and fill in your Omni API key and
+embed secret. They are read at build time and are never committed.
+
+Everything else brand/Omni-specific is the `defaultBrand` object in
 **`src/context/BrandContext.jsx`**. Replace these fields with your own:
 
 | Field | What it is | Current (demo) |
 |-------|-----------|----------------|
 | `name`, `primaryColor`, `secondaryColor`, `logoUrl` | branding | SEATAC AIRPORT / green / Port of Seattle logo |
-| `omniApiKey` | Omni REST API key (`omni_osk_…`) | demo trial key |
-| `embedSecret` | Omni **embed secret** (used to sign embed URLs) | demo trial secret |
+| `omniApiKey` | Omni REST API key (`omni_osk_…`) — set via `VITE_OMNI_API_KEY` in `.env` | *(not committed)* |
+| `embedSecret` | Omni **embed secret** (used to sign embed URLs) — set via `VITE_OMNI_EMBED_SECRET` in `.env` | *(not committed)* |
 | `embedVanityDomain` | your Omni host, e.g. `trial.omniapp.co` | `trial.omniapp.co` |
 | `embedDashboardPath` | default dashboard contentPath | `/dashboards/a73297b4` |
 | `embedThemeId` | Omni custom theme id | demo theme |
@@ -104,8 +107,8 @@ const TOPIC          = 'demo__airline_delay_cause'
 If you change the model/topic, re-bake the filter values in
 `src/utils/distinctValues.js` (or the Airport/Carrier dropdowns will be stale).
 
-> ⚠️ **Security:** because this is static hosting, the API key and embed secret are
-> compiled **into the public bundle**. That is only acceptable with **throwaway
+> ⚠️ **Security:** the keys are kept out of the repo, but because this is static hosting they
+> are still compiled **into the public bundle** of the deployed site. That is only acceptable with **throwaway
 > trial/demo credentials**. Never put production secrets here — host on Vercel (§8)
 > and keep them server-side instead.
 
